@@ -132,13 +132,14 @@ const mountCanopy = () => {
   islandShape.quadraticCurveTo(2.4, -5.0, -1.2, -4.3);
   islandShape.quadraticCurveTo(-5.4, -4.7, -7.5, -3.4);
   const island = new THREE.Mesh(new THREE.ExtrudeGeometry(islandShape, { depth: 0.82, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.16, bevelThickness: 0.18, curveSegments: 12 }), [grass, earth]);
+  island.visible = false;
   island.rotation.x = -Math.PI / 2;
   island.position.y = -0.45;
   add(island);
   const turf = new THREE.Mesh(new THREE.ShapeGeometry(islandShape, 16), grass);
   turf.rotation.x = -Math.PI / 2;
   turf.position.y = 0.39;
-  add(turf);
+  add(turf); turf.visible = false;
 
   // Stream: an independently modelled winding watercourse with raised banks.
   const streamPoints = [
@@ -149,9 +150,10 @@ const mountCanopy = () => {
   ];
   const streamCurve = new THREE.CatmullRomCurve3(streamPoints);
   const stream = add(new THREE.Mesh(new THREE.TubeGeometry(streamCurve, 90, 0.43, 12, false), waterMat));
+  stream.visible = false;
   stream.castShadow = false;
   const bank = add(new THREE.Mesh(new THREE.TubeGeometry(streamCurve, 90, 0.58, 10, false), mat('#8b7657')));
-  bank.position.y = -0.055;
+  bank.position.y = -0.055; bank.visible = false;
   bank.material = bank.material.clone(); bank.material.color.set('#8b7657');
   bank.renderOrder = 1;
   stream.renderOrder = 2;
@@ -217,7 +219,7 @@ const mountCanopy = () => {
 
 
   // Ancient mother-tree and elevated treehouse architecture.
-  const motherTree=new THREE.Group();motherTree.position.set(-3.35,0,-.15);scene.add(motherTree);
+  const motherTree=new THREE.Group();motherTree.position.set(-7.0,0,-.15);motherTree.scale.setScalar(.82);scene.add(motherTree);
   const heartwood=mat('#563722'),barkRidge=mat('#91613d');
   cylinder(motherTree,0,3.55,0,1.02,1.28,7.1,heartwood,24);
   for(let i=0;i<10;i++){
@@ -238,6 +240,24 @@ const mountCanopy = () => {
   // Broad timber staircase rises to the terrace.
   const stairs=new THREE.Group();scene.add(stairs);
   for(let i=0;i<14;i++){const t=i/13,x=-2.75-t*.45,y=.24+t*1.85,z=3.4-t*3.35;box(stairs,x,y,z,1.5,.13,.39,timber);box(stairs,x,y+.075,z-.03,1.42,.03,.32,timberLight);}
+
+  // Open-sided pavilion roof over the treehouse study, with visible rafters and warm timber.
+  const canopyRoof=new THREE.Group();canopyRoof.position.set(.35,5.35,.45);scene.add(canopyRoof);
+  const roofProfile=new THREE.Shape();roofProfile.moveTo(-3.25,0);roofProfile.lineTo(0,1.75);roofProfile.lineTo(3.25,0);roofProfile.lineTo(2.95,-.24);roofProfile.lineTo(0,1.35);roofProfile.lineTo(-2.95,-.24);roofProfile.closePath();
+  const roofShell=add(new THREE.Mesh(new THREE.ExtrudeGeometry(roofProfile,{depth:4.5,bevelEnabled:true,bevelThickness:.09,bevelSize:.07,bevelSegments:3}),mat('#493027')),canopyRoof);
+  roofShell.position.set(0,0,-2.25);
+  for(let i=0;i<22;i++){const x=-2.9+i*.276;const rib=box(canopyRoof,x,.62,0,.045,.045,4.35,timberLight);rib.rotation.z=x<0?-.49:.49;}
+  for(const x of [-2.85,2.85])for(const z of [-1.95,1.95]){box(canopyRoof,x,-1.65,z,.2,3.45,.2,timber);box(canopyRoof,x,-.1,z,.32,.12,.32,gold);}
+  // Roof-edge lanterns and cascades of purple wisteria.
+  for(const [x,z] of [[-2.6,-1.8],[2.6,-1.8],[-2.6,1.8],[2.6,1.8]]){cylinder(canopyRoof,x,-.55,z,.02,.02,.72,gold,6);sphere(canopyRoof,x,-.98,z,.16,.22,.16,mat('#ffe5a2',.25,{emissive:'#f4a642',emissiveIntensity:1.4}));}
+  for(let i=0;i<15;i++)addWisteriaCascade(canopyRoof,-2.8+i*.4,-.05,2.12,1.2+(i%4)*.18,i+10);
+  // Canopy limbs stretch overhead, creating the enclosed forest ceiling in the approved artwork.
+  for(let i=0;i<8;i++){
+    const x=-6.5+i*1.7;
+    const limb=new THREE.CatmullRomCurve3([new THREE.Vector3(x,7.5,-3.2),new THREE.Vector3(x+.7,8.0,-1.2),new THREE.Vector3(x+1.5,7.6,1.2),new THREE.Vector3(x+2.2,7.1,3.5)]);
+    add(new THREE.Mesh(new THREE.TubeGeometry(limb,32,.2+(i%3)*.06,9,false),bark),scene);
+  }
+
   // A book-lined study and planning table make the pavilion a working sanctuary.
   const bookcase=new THREE.Group();bookcase.position.set(-1.0,2.43,-.55);scene.add(bookcase);
   box(bookcase,0,1.05,0,2.0,2.2,.16,heartwood);
