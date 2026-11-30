@@ -610,6 +610,61 @@ main{color:#f1eee8}.eyebrow{color:#d6c9a9}h1,h2{color:#fbf1df}.muted{color:#bac5
  .biome-career .place-entry{left:25%;bottom:12px}
  .biome-career .biome-actions{left:68%;bottom:12px}
 }
+
+/* GRO Canopy illustration finish · Banga portrait and warm storybook treatment */
+.biome-career .career-isometric-art{
+ filter:saturate(1.2) contrast(1.07) brightness(1.035)!important;
+ object-position:center 48%;
+}
+.biome-career:after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(180deg,#17271a12 0%,transparent 26%,transparent 76%,#1b281c22 100%),radial-gradient(ellipse at 50% 48%,transparent 54%,#1c261b35 100%);
+}
+.biome-career .biome-banga{
+ left:2.8%!important;right:auto!important;top:auto!important;bottom:7px!important;
+ width:190px!important;height:258px!important;transform:none!important;
+ z-index:22;overflow:visible;animation:none!important;
+}
+.biome-career .biome-banga .banga-fairy-body{
+ position:absolute;left:0!important;top:0!important;width:190px!important;height:250px!important;
+ display:block;animation:bangaBob 3.4s ease-in-out infinite;
+ filter:drop-shadow(0 12px 15px #081a14a8)!important;
+}
+.biome-career .biome-banga .banga-fairy-body img{
+ display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+}
+.biome-career .biome-banga .banga-name{
+ top:236px!important;left:54px!important;font:700 17px Georgia,serif!important;
+ color:#fff2d1;text-shadow:0 2px 8px #1b2419,0 0 12px #e7b85c77;
+}
+.biome-career .biome-banga .banga-speech{top:28px;right:-2px;z-index:3}
+.biome-career .biome-banga .banga-biome-note{left:170px;right:auto;top:20px}
+.biome-career .place-entry{
+ left:21%!important;bottom:20px!important;z-index:21;
+ max-width:240px;padding:12px 17px;border-radius:28px;
+ background:linear-gradient(145deg,#123a2b,#0b2a20);
+ color:#fff0c5;border:1px solid #e4bd70;
+ box-shadow:0 8px 20px #10251b88,inset 0 1px #fff5;
+}
+.biome-career .career-hotspot{
+ background:linear-gradient(145deg,#103c2cF2,#08291fF2);
+ border:1px solid #e6c57b;
+ box-shadow:0 8px 20px #14251988,inset 0 1px #fff5;
+ backdrop-filter:blur(5px);
+}
+.biome-career .biome-actions button{
+ background:linear-gradient(180deg,#fff4db,#ead5ad)!important;
+ color:#344638!important;border:1px solid #f4e2bd!important;
+ box-shadow:0 6px 18px #1b291e66!important;
+}
+@media(max-width:700px){
+ .biome-career .biome-banga{left:1.5%!important;bottom:8px!important;width:116px!important;height:158px!important}
+ .biome-career .biome-banga .banga-fairy-body{width:116px!important;height:152px!important}
+ .biome-career .biome-banga .banga-name{top:140px!important;left:32px!important;font-size:12px!important}
+ .biome-career .place-entry{left:24%!important;bottom:12px!important;max-width:170px;font-size:10px;padding:9px 10px}
+ .biome-career .biome-actions{left:68%;bottom:12px;gap:5px}
+ .biome-career .biome-actions button{font-size:10px;padding:7px 8px}
+}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div class="shell" id="shell"><aside class="sidebar"><div><div class="brand">GRO</div><div class="tag">Cultivate the life you want to live.</div></div><button class="nav active" data-page="garden">✿ Garden</button><button class="nav" data-page="planner">▦ Planner</button><button class="nav" data-page="growth">✧ Growth</button><button class="nav" data-page="seeds">❧ Seed Bank</button><button class="nav" data-page="journal">✧ Journal</button><button class="nav" data-page="settings">⚙ Settings</button><div class="bottom">A little progress is still growth.<br>Made for your seasons.</div></aside><main><div class="top"><span class="eyebrow" id="today"></span><span class="pill" id="clock"></span></div><section id="page"></section><div class="footer">GRO 0.4 · Individual life gardens Export your data regularly.</div></main></div>
 <dialog id="modal"><form id="taskForm"><h2>Plant a little intention 🌱</h2><label class="field">What needs tending?<input id="taskTitle" maxlength="180" required placeholder="e.g. Read maritime law unit 2"></label><label class="field">Garden plot<select id="taskPlot"></select></label><label class="field">Due date<input id="taskDate" type="date"></label><div class="track-box"><label class="step"><input type="checkbox" id="enableTracking"><strong>Enable Progress Layer</strong></label><div class="muted">Track how far along you are, not just whether it is finished.</div><div id="trackingOptions" class="hidden"><label class="field">Tracking method<select id="trackingMethod"><option value="percent">Percentage</option><option value="steps">Subtasks</option><option value="milestones">Milestones</option></select></label><label class="field" id="stepsField">Steps or milestones, one per line<textarea id="taskSteps" rows="4" placeholder="Research
 Analyse
@@ -757,7 +812,7 @@ const biomeHabitsPending=pd.habits.filter(h=>!(h.completedDates||[]).includes(da
 const bangaBiomeNote=phase()==='night'?'The garden is quiet now. I am settling among the flowers to dream.':biomeOverdue.length?'I noticed '+biomeOverdue.length+' overdue '+(biomeOverdue.length===1?'task':'tasks')+' here. Shall we choose one gentle next step?':biomeOpenTasks.length?'There is '+biomeOpenTasks.length+' growing '+(biomeOpenTasks.length===1?'task':'tasks')+' here. I can keep you company while you tend one.':biomeOpenGoals.length?'Your goals are taking root. What small action could help one of them grow today?':biomeHabitsPending.length?'A little ritual is waiting here. Would you like to check in on a habit?':biomeOpenMilestones.length?'You are moving towards your next milestone. Keep the pace kind and steady.':'This little corner is flourishing. Take a moment to notice what you have nurtured.';
 const bangaBiomeMood=phase()==='night'?'resting':biomeOverdue.length?'thoughtful':biomeOpenTasks.length?'attentive':'cheerful';
 const bangaExpression=phase()==='night'?'sleeping':biomeOverdue.length?'thinking':biomeOpenTasks.length?'advising':'celebrating';
-const biomeScene=`<section class="biome-scene biome-${selectedPlot}"><div class="career-art-background" aria-hidden="true"></div><div class="career-3d-world" aria-label="Interactive three-dimensional Canopy garden"></div><img class="career-isometric-art" src="assets/career-isometric-world.svg" alt="" aria-hidden="true"><div class="career-camera-controls" aria-label="Change garden viewing angle"><button type="button" data-world-turn="-1" aria-label="Rotate view anticlockwise">↶</button><span>VIEW</span><button type="button" data-world-turn="1" aria-label="Rotate view clockwise">↷</button></div>
+const biomeScene=`<section class="biome-scene biome-${selectedPlot}"><div class="career-art-background" aria-hidden="true"></div><div class="career-3d-world" aria-label="Interactive three-dimensional Canopy garden"></div><img class="career-isometric-art" src="assets/career-isometric-world.svg?v=e18eb56" alt="" aria-hidden="true"><div class="career-camera-controls" aria-label="Change garden viewing angle"><button type="button" data-world-turn="-1" aria-label="Rotate view anticlockwise">↶</button><span>VIEW</span><button type="button" data-world-turn="1" aria-label="Rotate view clockwise">↷</button></div>
 <div class="biome-sky"><span class="biome-sun"></span><span class="biome-cloud c1"></span><span class="biome-cloud c2"></span><span class="biome-skyline"></span></div>
 <div class="biome-hill hill-back"></div><div class="biome-hill hill-front"></div>
 <div class="biome-water"></div><div class="biome-path"></div>
