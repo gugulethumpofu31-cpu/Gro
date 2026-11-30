@@ -137,6 +137,68 @@
  <path d="M437 260V285M463 260V285" stroke="#4b3326" stroke-width="5"/><path d="M435 285H465L460 320H440Z" fill="#dcae69" stroke="#6a452e" stroke-width="5"/><path d="M737 260V285M763 260V285" stroke="#4b3326" stroke-width="5"/><path d="M735 285H765L760 320H740Z" fill="#dcae69" stroke="#6a452e" stroke-width="5"/>
  <circle cx="450" cy="300" r="15" fill="#fff1b5"/><circle cx="750" cy="300" r="15" fill="#fff1b5"/>
 </g>
+
+<!-- detailed canopy library interior -->
+<g id="library-detail">
+ <path d="M472 265V352M495 251V363M705 251V363M728 265V352" stroke="#d6a16b" stroke-width="10"/>
+ <path d="M482 270H520M482 296H520M482 322H520M680 270H718M680 296H718M680 322H718" stroke="#e4bd7d" stroke-width="5"/>
+ <g stroke="#4b3024" stroke-width="2">
+  <path d="M488 270v22M498 267v25M508 271v21M488 296v23M500 294v25M511 297v22M686 270v22M697 267v25M707 271v21M686 296v23M698 294v25M710 297v22"/>
+ </g>
+ <g fill="#a94f3b"><rect x="487" y="273" width="7" height="16"/><rect x="500" y="270" width="6" height="19"/><rect x="511" y="274" width="6" height="15"/><rect x="686" y="273" width="7" height="16"/><rect x="699" y="270" width="6" height="19"/><rect x="710" y="274" width="6" height="15"/></g>
+ <g fill="#d9ad64"><rect x="488" y="300" width="6" height="17"/><rect x="500" y="298" width="7" height="19"/><rect x="511" y="301" width="6" height="16"/><rect x="687" y="300" width="6" height="17"/><rect x="699" y="298" width="7" height="19"/><rect x="710" y="301" width="6" height="16"/></g>
+ <!-- central map wall -->
+ <rect x="548" y="264" width="104" height="76" rx="3" fill="#a8794b" stroke="#e2bf7d" stroke-width="5"/>
+ <rect x="556" y="271" width="88" height="62" fill="#d7bd86" stroke="#68452f" stroke-width="2"/>
+ <path d="M564 289l16-8 10 7 9-5 9 7 13-6 15 7-8 9-13 1-6 9-14-4-8 8-12-5-8-11Z" fill="#63805a"/>
+ <path d="M572 312q14-7 24 0t22-1 17 0" fill="none" stroke="#9a714b" stroke-width="2"/>
+ <circle cx="600" cy="301" r="17" fill="none" stroke="#a8794b" stroke-width="1.5"/>
+ <!-- writing desk, open journal and globe -->
+ <path d="M535 352H668L655 369H548Z" fill="#9b653d" stroke="#e5bd7d" stroke-width="4"/>
+ <path d="M550 369v24M653 369v24" stroke="#65432f" stroke-width="8"/>
+ <rect x="573" y="340" width="30" height="12" rx="2" fill="#ead5a6" transform="rotate(-7 573 340)"/>
+ <path d="M578 343l18-3M580 347l16-3" stroke="#8a6847" stroke-width="1"/>
+ <circle cx="641" cy="335" r="15" fill="#b78a4c" stroke="#f0d18c" stroke-width="3"/>
+ <path d="M641 319q-12 16 0 31M629 335h24" stroke="#4e8b78" stroke-width="2" fill="none"/>
+ <!-- curtains -->
+ <path d="M459 244Q476 280 464 347Q481 338 490 309Q479 278 490 245Z" fill="#e6c38c" opacity=".88" stroke="#b78356" stroke-width="3"/>
+ <path d="M741 244Q724 280 736 347Q719 338 710 309Q721 278 710 245Z" fill="#e6c38c" opacity=".88" stroke="#b78356" stroke-width="3"/>
+ <path d="M467 253q8 30 1 75M733 253q-8 30-1 75" fill="none" stroke="#fff0c8" stroke-width="3" opacity=".75"/>
+ <!-- hanging purple banner -->
+ <path d="M600 163v-42M580 123h40l-4 57-16 16-16-16Z" fill="#673b69" stroke="#e3bd78" stroke-width="3"/>
+ <path d="M600 133l10 11-10 11-10-11Z" fill="none" stroke="#e7c77f" stroke-width="2"/>
+ <circle cx="600" cy="144" r="4" fill="#e7c77f"/>
+</g>
+<!-- cosy reading nook on the lower terrace -->
+<g id="reading-nook">
+ <path d="M430 445q-20-37 18-48h95q34 12 21 49l-12 24H448Z" fill="#76503b" stroke="#d5aa70" stroke-width="6"/>
+ <path d="M443 431q-2-24 25-25h65q20 7 17 29l-9 22h-87Z" fill="#9c594a" stroke="#e4c18a" stroke-width="4"/>
+ <path d="M455 420l27-12 20 17-23 18ZM520 420l23-12 20 17-23 18Z" fill="#d7a16c" stroke="#f0d5a0" stroke-width="3"/>
+ <path d="M460 415l19-8 16 13-18 9ZM525 415l18-8 16 13-18 9Z" fill="#4e6870"/>
+ <path d="M455 469v18M550 469v18" stroke="#69432e" stroke-width="8"/>
+ <ellipse cx="600" cy="471" rx="62" ry="19" fill="#5b3c2d" stroke="#d4aa70" stroke-width="5"/>
+ <path d="M542 471q58 17 116 0" fill="none" stroke="#f1d4a0" stroke-width="3"/>
+ <path d="M577 463q22-12 45 0" fill="none" stroke="#e9c77f" stroke-width="3"/>
+ <path d="M600 480v24" stroke="#714b31" stroke-width="12"/>
+ <path d="M570 501h60" stroke="#b98550" stroke-width="7"/>
+</g>
+<!-- rope bridge and distant waterfall ribbons -->
+<g id="distant-bridge" fill="none" stroke-linecap="round">
+ <path d="M820 340Q970 285 1165 355" stroke="#523b2c" stroke-width="18"/>
+ <path d="M820 331Q970 276 1165 346" stroke="#d6ad76" stroke-width="7"/>
+ <path d="M820 352Q970 297 1165 366" stroke="#d6ad76" stroke-width="6"/>
+ <g stroke="#a8784d" stroke-width="5"><path d="M850 324l4 34M884 313l5 34M918 304l5 34M952 296l5 34M986 293l5 34M1020 299l5 34M1054 308l5 34M1088 320l5 34M1122 332l5 34"/></g>
+ <path d="M1000 390q15 48 0 102t12 70M1060 378q-12 54 6 104t0 82" stroke="#9bd4ca" stroke-width="20" opacity=".62"/>
+ <path d="M1007 394q10 50-2 92t7 65M1066 384q-8 49 7 97t-1 72" stroke="#e4f1d8" stroke-width="4" opacity=".7"/>
+</g>
+<!-- warm lanterns and layered flower clusters -->
+<g>
+ <g transform="translate(432 246)"><path d="M0 -27v18M-15 -9h30l-4 33H-11Z" fill="#5a3a29" stroke="#d7b478" stroke-width="4"/><circle cy="8" r="10" fill="#fff0b5"/><circle cy="8" r="28" fill="url(#lantern)" filter="url(#glow)"/></g>
+ <g transform="translate(768 246)"><path d="M0 -27v18M-15 -9h30l-4 33H-11Z" fill="#5a3a29" stroke="#d7b478" stroke-width="4"/><circle cy="8" r="10" fill="#fff0b5"/><circle cy="8" r="28" fill="url(#lantern)" filter="url(#glow)"/></g>
+ <g fill="#b76fa9"><circle cx="390" cy="310" r="9"/><circle cx="402" cy="302" r="8"/><circle cx="414" cy="312" r="9"/><circle cx="805" cy="314" r="9"/><circle cx="817" cy="305" r="8"/><circle cx="829" cy="315" r="9"/></g>
+ <g fill="#f0d08a"><circle cx="402" cy="310" r="3"/><circle cx="817" cy="313" r="3"/></g>
+</g>
+
 <!-- painterly light, leaf speckles and atmospheric finishing -->
 <path d="M820 0L1030 0 850 480 700 480Z" fill="#fff0bf" opacity=".08"/>
 <path d="M930 0L1070 0 940 410 840 410Z" fill="#fff0bf" opacity=".07"/>
